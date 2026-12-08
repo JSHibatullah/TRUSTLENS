@@ -1,0 +1,8 @@
+# Optional offline training dependencies; keep out of the serverless runtime.
+-r requirements.txt
+numpy==2.2.1
+pandas==2.2.3
+scikit-learn==1.6.0
+scipy==1.14.1
+xgboost==2.0.3
+torch==2.5.1; python_version < "3.13"
