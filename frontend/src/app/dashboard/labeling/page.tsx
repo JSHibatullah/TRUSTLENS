@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner";
 
 import { apiFetch } from "@/lib/api";
+import { getStoredUser } from "@/lib/auth";
 import { compactId, formatCurrency, formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { labelSchema, type LabelFormValues } from "@/lib/validations/label";
@@ -142,7 +143,7 @@ export default function LabelingPage() {
     defaultValues: {
       transaction_id: "",
       label: "suspicious",
-      labelled_by: "Valen Yanto",
+      labelled_by: "Analyst",
       notes: "",
     },
   });
@@ -151,6 +152,7 @@ export default function LabelingPage() {
 
   async function loadData() {
     setLoading(true);
+    setValue("labelled_by", getStoredUser()?.email || "Analyst");
 
     try {
       const [transactionsData, labelsData] = await Promise.all([
@@ -390,6 +392,7 @@ export default function LabelingPage() {
                     <div className="space-y-2">
                       <Label className="trust-label">Nama analyst</Label>
                       <Input
+                        readOnly
                         className="h-12 rounded-sm border-white/10 bg-[#050b18] text-slate-100"
                         {...register("labelled_by")}
                       />

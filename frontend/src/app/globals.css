@@ -226,3 +226,30 @@ body {
 :root:not(.dark) .divide-white\/5 > :not(:last-child) {
   border-color: rgb(226 232 240) !important;
 }
+
+/* Legacy dashboard panels use dark surface utilities; keep both themes readable. */
+:root:not(.dark) [class~="bg-[#050b18]"],
+:root:not(.dark) [class~="bg-[#081120]"] {
+  background-color: #f8fafc !important;
+}
+
+:root:not(.dark) .text-cyan-200,
+:root:not(.dark) .text-cyan-300,
+:root:not(.dark) .text-cyan-400 {
+  color: #0e7490 !important;
+}
+
+:root:not(.dark) .text-red-200,
+:root:not(.dark) .text-red-300 {
+  color: #b91c1c !important;
+}
+
+:root:not(.dark) .text-emerald-200,
+:root:not(.dark) .text-emerald-300 {
+  color: #047857 !important;
+}
+
+:root:not(.dark) .text-amber-200,
+:root:not(.dark) .text-amber-300 {
+  color: #b45309 !important;
+}
